@@ -1,0 +1,28 @@
+{
+  "name": "@projectopero/protocol",
+  "version": "1.0.0",
+  "description": "Opero receipt specification and reference verifier: recompute an anchored trade-log root from published records.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/projectopero/opero-protocol.git"
+  },
+  "exports": {
+    ".": "./src/batch.mjs",
+    "./record": "./src/record.mjs",
+    "./merkle": "./src/merkle.mjs",
+    "./onchain": "./src/onchain.mjs"
+  },
+  "files": ["src", "SPEC.md"],
+  "scripts": {
+    "demo": "node src/demo.mjs",
+    "test": "node src/demo.mjs && node src/record.test.mjs"
+  },
+  "dependencies": {
+    "viem": "^2.55.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
