@@ -1,7 +1,7 @@
 # opero-protocol
 
 The receipt specification and reference verifier for
-[Project Opero](https://github.com/projectopero).
+[Opero AI](https://github.com/projectopero).
 
 An agent that reports its own results is asking to be trusted. This repository
 removes that ask. Take a published batch of trade records, recompute the Merkle
