@@ -3,13 +3,15 @@
 The receipt specification and reference verifier for
 [Opero AI](https://github.com/projectopero).
 
-An agent that reports its own results is asking to be trusted. This repository
-removes that ask. Take a published batch of trade records, recompute the Merkle
-root, and compare it to the root the agent anchored on chain. A single altered
-field in any record changes its leaf, changes the root, and fails the check.
+An agent's published records should be independently checkable. Take a batch of
+trade records, recompute its Merkle root, and compare it to the root anchored on
+chain. A single altered field changes its leaf, changes the root, and fails the
+check.
 
-No keys, no API access, no trust in the operator — the published records, a
-public RPC, and this code.
+The verifier needs no keys or private API access: only the published records, a
+public RPC and this code. It verifies that those records reproduce an on-chain
+commitment. It does not prove that every trade was published, that reported
+fills are accurate, or that a strategy was profitable.
 
 [`SPEC.md`](SPEC.md) is the specification. `src/` is the reference
 implementation and is normative where the prose is ambiguous.
@@ -28,7 +30,7 @@ claim a better fill, and checking a single-record inclusion proof.
 ## Verifying a live batch
 
 ```js
-import { verifyAgainstChain } from "@projectopero/protocol/onchain";
+import { verifyAgainstChain } from "./src/onchain.mjs";
 
 const result = await verifyAgainstChain({
   rpc: "https://your-rpc",
