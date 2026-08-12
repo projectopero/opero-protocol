@@ -43,6 +43,20 @@ const result = await verifyAgainstChain({
 The result carries the recomputed root, the on-chain root and the reason, so a
 verifier UI can show exactly which condition failed rather than a bare boolean.
 
+## Current Robinhood Chain anchor
+
+The first Public V2 graph on Robinhood Chain mainnet includes an
+[`AttestationAnchor` at `0xB63C…5cCd`](https://robinhoodchain.blockscout.com/address/0xB63C7409F1059d9a5Fe95C4e5b7341C7a5E55cCd).
+Its immutable publisher is the graph's
+[`0x3306…FbD0` vault](https://robinhoodchain.blockscout.com/address/0x3306559d54c62311789769Ad839A8845DA77FbD0).
+“Public V2” names the deployment cohort; the receipt format remains version 1.
+
+The deployment record is published in
+[`opero-contracts`](https://github.com/projectopero/opero-contracts/blob/main/deployments/robinhood-mainnet-public-v2.json).
+An anchor address alone does not prove that trading occurred. Verification still
+requires the published records and an anchored sequence, and current trading
+availability is reported on the [status page](https://projectopero.com/status).
+
 ## Pieces
 
 | File | Contents |
